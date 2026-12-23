@@ -1,15 +1,11 @@
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
-       int n1=nums1.size();
-       int n2=nums2.size();
-       unordered_set<int>s(nums1.begin(),nums1.end());
-       unordered_set<int>res;
-     for(int x : nums2){
-        if(s.count(x)){
-            res.insert(x);
+        unordered_set<int> nums1set(nums1.begin(),nums1.end());
+        unordered_set<int> ans;
+        for(int i=0;i<nums2.size();i++){
+             if(nums1set.contains(nums2[i])) ans.insert(nums2[i]);
         }
-     }
-     return vector<int>(res.begin(),res.end());
+         return vector<int>(ans.begin(),ans.end());
     }
 };
